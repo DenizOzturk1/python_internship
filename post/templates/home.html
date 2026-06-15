@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %} Anasayfa - {{ block.super }}{% endblock %}
+
+{% block body %}
+
+    <div class="container-fluid">
+        {% comment %} <div class="row" style="margin-botton: 30px">
+            <div class="col-md-3 col-6" style="background-color: red; height: 100px">1.sütun</div>
+            <div class="col-md-3 col-6" style="background-color: #0902ff; height: 100px">2.sütun</div>
+            <div class="col-md-3 col-6" style="background-color: #2dff51; height: 100px">3.sütun</div>
+            <div class="col-md-3 col-6" style="background-color: #8765A1; height: 100px">4.sütun</div>
+        </div>
+        
+        <div class="row" style="margin-botton: 30px">
+            <div class="col-md-3 col-6" style="background-color: red; height: 100px">1.sütun</div>
+            <div class="col-md-3 col-6" style="background-color: #0902ff; height: 100px">2.sütun</div>
+            <div class="col-md-3 col-6" style="background-color: #2dff51; height: 100px">3.sütun</div>
+            <div class="col-md-3 col-6" style="background-color: #8765A1; height: 100px">4.sütun</div>
+        </div>
+        
+        <div class="row" style="margin-botton: 30px">
+            <div class="col-md-3 col-6" style="background-color: red; height: 100px">1.sütun</div>
+            <div class="col-md-3 col-6" style="background-color: #0902ff; height: 100px">2.sütun</div>
+            <div class="col-md-3 col-6" style="background-color: #2dff51; height: 100px">3.sütun</div>
+            <div class="col-md-3 col-6" style="background-color: #8765A1; height: 100px">4.sütun</div>
+        </div> {% endcomment %}
+
+        <div class="row">
+            <div class="col-md-4" style="background-color: red; height: 100px;"></div>
+            <div class="col-md-8" style="background-color: #ff41d8; height: 100px;">
+                <div class="row">
+                    <div class="col-md-2" style="background-color: #c6f324ff; height: 100px;"></div>
+                    <div class="col-md-6" style="background-color: #e7900dff; height: 100px;"></div>
+                    <div class="col-md-4" style="background-color: #1cdef8ff; height: 100px;"></div>
+                </div>
+            </div>
+        </div>
+        Hoşgeldiniz, {{ request.user.get_full_name }}
+    </div>
+
+
+
+
+{% endblock %}
+
+
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+</head>
+<body>
+Merhaba, {{isim}}
+</body>
+</html> {% endcomment %}
+
+

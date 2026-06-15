@@ -1,0 +1,428 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">Post Listesi</h1>
+    {% for post in posts %}
+    <div class="row justify-content-center mb-3">
+        <div class="card mb-3 shadow-sm overflow-hidden col-12 col-md-6 col-lg-4">
+            <div class="thumbnail">
+                <div class="card-body">
+                    <h3 class="card-title">
+                        {% if post.image %}
+                        <img src="{{ post.image.url }}" class="card-img-top img-fluid" alt="{{ post.title }}">
+                        {% endif %}
+                        {{ post.title }}
+                        <p class="text-muted" style="font-size: 0.9rem;">
+                            {{ post.content|truncatechars:80|striptags }}
+                        </p>
+                    </h3>
+                    <h4>Yazar: {{ post.user }}</h4>
+                    <small class="text-muted">Yayınlanma Tarihi: {{ post.created_at|timesince }} önce</small><br>
+                    <a href="{{ post.get_absolute_url }}" class="btn btn-primary btn-sm mt-2">İncele</a>
+                    {% if request.user.is_authenticated %}
+                        <a href="{{ post.get_update_url }}" class="btn btn-secondary btn-sm mt-2">Değiştir</a>
+                        <a href="{{ post.get_delete_url }}" class="btn btn-danger btn-sm mt-2">Sil</a>
+                    {% endif %}
+                </div>  
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Sayfalama Bölümü -->
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    {% if posts.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?sayfa={{ posts.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" aria-label="Previous">
+                            <span aria-hidden="true">&laquo;</span>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link">&laquo;</span>
+                    </li>
+                    {% endif %}
+
+                    <li class="page-item disabled">
+                        <span class="page-link">
+                            Sayfa {{ posts.number }} / {{ posts.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if posts.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?sayfa={{ posts.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" aria-label="Next">
+                            <span aria-hidden="true">&raquo;</span>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link">&raquo;</span>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+{% comment %} 
+
+
+
+
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">Post Listesi</h1>
+    {% for post in posts %}
+    <div class="row justify-content-center mb-3">
+            <div class="card mb-3 shadow-sm overflow-hidden col-12 col-md-6 col-lg-4">
+                <div class="thumbnail">
+                    <div class="card-body">
+                        <h3 class="card-title">
+                            {% if post.image %}
+                            <img src="{{ post.image.url }}" class="card-img-top img-fluid" alt="{{ post.title }}">
+                            {% endif %}
+                            {{ post.title }}
+                            <p class="text-muted" style="font-size: 0.9rem;">
+                                {{ post.content|truncatechars:80|striptags}}
+                            </p>
+                        </h3>
+                        <h4>Yazar: {{ post.user }}</h4>
+                        <small class="text-muted">Yayınlanma Tarihi: {{ post.created_at|timesince }} önce</small><br>
+                        <a href="{{ post.get_absolute_url }}" class="btn btn-primary btn-sm mt-2">İncele</a>
+                        {% if request.user.is_authenticated %}
+                            <a href="{{ post.get_update_url }}" class="btn btn-secondary btn-sm mt-2">Değiştir</a>
+                            <a href="{{ post.get_delete_url }}" class="btn btn-danger btn-sm mt-2">Sil</a>
+                        {% endif %}
+                    </div>  
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}    
+</div>
+{% endblock %}
+
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                {% if posts.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?sayfa={{ posts.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+                {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">&laquo;</span>
+                </li>
+                {% endif %}
+
+                <li class="page-item disabled">
+                    <span class="page-link">
+                        Page {{ posts.number }} of {{ posts.paginator.num_pages }}
+                    </span>
+                </li>
+
+                {% if posts.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?sayfa={{ posts.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+                {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">&raquo;</span>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</div> {% endcomment %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} <!-- Pagination önce sonra sayfası-->
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="pagination">
+            <span class="step-links">
+                {% if posts.has_previous %}
+                    <a href="?sayfa={{ posts.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">previous</a>
+                {% endif %}
+
+                <span class="current">
+                    Page {{ posts.number }} of {{ posts.paginator.num_pages }}.
+                </span>
+
+                {% if posts.has_next %}
+                    <a href="?sayfa={{ posts.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">next</a>
+                {% endif %}
+            </span>
+        </div>
+    </div>
+</div> {% endcomment %}
+
+
+
+
+
+
+
+{% comment %} 
+
+
+
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">Post Listesi</h1>
+    {% for post in posts %}
+    <div class="row justify-content-center mb-3">
+        <div class="col-md-8">
+            <div class="card shadow-sm h-100">
+                
+                {% if post.image %}
+                <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}" style="max-height: 200px; object-fit: cover;">
+                {% endif %}
+                
+                <div class="card-body">
+                    <h5 class="card-title">{{ post.title }}</h5>
+                    <p class="card-text text-muted small">
+                        {{ post.content|truncatechars:80 }}
+                    </p>
+                    <small class="text-muted d-block mb-2">
+                        Yayınlanma Tarihi: {{ post.created_at|timesince }} önce
+                    </small>
+                    
+                    <div class="d-flex gap-2">
+                        <a href="{{ post.get_absolute_url }}" class="btn btn-primary btn-sm">İncele</a>
+                        {% if request.user.is_authenticated %}
+                            <a href="{{ post.get_update_url }}" class="btn btn-secondary btn-sm">Değiştir</a>
+                            <a href="{{ post.get_delete_url }}" class="btn btn-danger btn-sm">Sil</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">Post Listesi</h1>
+    {% for post in posts %}
+    <div class="row justify-content-center mb-3">
+            <div class="card mb-3 shadow-sm "style="width: 14cm; height:5cm; overflow: hidden;">
+                <div class="thumbnail">
+                    <div class="card-body">
+                        <h3 class="card-title">
+                            {% if pos.image %}
+                             <img src="{{ post.image.url }}" class="img-responsive">
+                             {% endif %}
+                            {{ post.title }}
+                            <p class="text-muted" style="font-size: 0.9rem;">
+                                {{ post.content|truncatechars:80}}
+                            </p>
+                        </h3>
+                        <small class="text,muted">Yayınlanma Tarihi: {{ post.created_at|timesince }} önce</small><br>
+                        <a href="{{ post.get_absolute_url }}" class="btn btn-primary btn-sm mt2">İncele</a>
+                        {% if request.user.is_authenticated %}
+                            <a href="{{ post.get_update_url }}" class="btn btn-secondary btn-sm mt2">Değiştir</a>
+                            <a href="{{ post.get_delete_url }}" class="btn btn-danger btn-sm mt2">Sil</a>
+                        {% endif %}
+                    </div>  
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}    
+</div>
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+
+{% comment %} 
+
+{% extends "base.html" %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">Post Listesi</h1>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            {% for post in posts %}
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title">
+                        {{ post.title }}
+                        <small class="text-muted" style="font-size: 0.8rem;">
+                            Yayınlanma Tarihi:{{ post.created_at }}
+                        </small>
+                    </h3>
+                    <p class="card-text">{{ post.content }}</p>
+                    <a href="{% url 'post_detail' post.id %}" class="btn btn-primary">İncele</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>    
+</div>
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+
+{% comment %} 
+{% extends "base.html" %}
+
+{% block body %}
+    <h1>Post Listesi</h1>
+    <ul>
+        {% for post in posts %}
+            <div class="row">
+              <div class="col-sm-6 col-md-4">
+                <div class="thumbnail">
+                  <div class="caption">
+                    <h3>{{ post.title }}<small> Yayınlanma Tarihi: {{ post.created_at }}</small></h3>
+                    <p>{{ post.content }}</p>
+                    <p><a href="{% url 'post_detail' id=post.id %}" class="btn btn-primary" role="button">İncele</a> 
+                        </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+        {% endfor %}
+
+{% endblock %} {% endcomment %}
+
+
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Post Listesi</title>
+</head>
+<body>
+    <h1>Post Listesi</h1>
+    <ul>
+        {% for post in posts %}
+            <li>
+                <a href="{% url 'post_detail' id=post.id %}">{{ post.title }}</a>
+                <p>{{ post.content }}</p>
+                <small>Yayınlanma Tarihi: {{ post.created_at }}</small>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html> {% endcomment %}
+

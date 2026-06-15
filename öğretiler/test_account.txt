@@ -1,0 +1,33 @@
+import unittest
+from account import Accountant
+
+# class TestAccountant(unittest.TestCase):
+#     def setUp(self):
+#         self.acc=Accountant()
+
+#     def test_initial_balance(self):
+#         self.assertEqual(self.acc.balance,0)
+
+#         acc = Accountant(100)
+#         self.assertEqual(acc.balance,100)
+
+#     def test_deposit(self):
+#         self.acc.deposit(100)
+#         self.assertEqual(self.acc.balance,100)
+
+#         self.acc.deposit(100)
+#         self.acc.deposit(100)
+#         self.assertEqual(self.acc.balance,300)
+    
+#     def test_withdrawal(self):
+#         self.acc.deposit(1000)
+#         self.acc.withdraw(100)
+
+#         self.assertEqual(self.acc.balance,900)
+
+# unittest.main()
+
+import pygame
+print(pygame.__version__)
+
+# python -m pip install --user

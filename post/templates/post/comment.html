@@ -1,0 +1,9 @@
+{% if request.user.is_authenticated %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Yorumu Gönder</button>
+</form>
+{% else %}
+<p>Yorum yapmak için <a href="{% url 'login' %}">giriş yap</a>malısınız.</p>
+{% endif %}

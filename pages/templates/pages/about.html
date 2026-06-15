@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+<div class="container mt-5 pt-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary">Hakkımda</h1>
+        <p class="lead text-muted">Bu site Deniz Öztürk tarafından oluşturuldu.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="row g-0">
+                    
+                    <div class="col-md-4 d-flex align-items-center justify-content-center">
+                        <img src="{% static 'images/profile-placeholder.jpg' %}" alt="Deniz Öztürk" class="img-fluid rounded-start" style="max-height: 300px; object-fit: cover;">
+                    </div>
+        
+                    <div class="col-md-8">
+                        <div class="card-body p-5">
+                            <h3 class="card-title fw-bold">Deniz Öztürk</h3>
+                            <p class="card-text text-muted">
+                                Merhaba! Ben Deniz Öztürk, bir yazılım geliştiricisi ve teknoloji tutkunu. Bu siteyi, Django ile blog yazıları paylaşmak ve kullanıcıların kendi içeriklerini oluşturabileceği bir platform sunmak için geliştirdim. Amacım, modern web teknolojilerini kullanarak kullanıcı dostu ve estetik bir deneyim sunmak.
+                            </p>
+                            <p class="card-text text-muted">
+                                Programlama, tasarım ve öğrenme tutkumun bir ürünü olan bu proje, hem kendimi geliştirmek hem de başkalarına ilham vermek için bir adım. Bana ulaşmak için aşağıdaki iletişim bilgilerini kullanabilirsiniz!
+                            </p>
+                            
+                            <div class="d-flex gap-3 mt-4">
+                                <a href="#" class="btn btn-outline-primary btn-sm"><i class="bi bi-github"></i> GitHub</a>
+                                <a href="#" class="btn btn-outline-info btn-sm"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                                <a href="mailto:ornek@email.com" class="btn btn-outline-secondary btn-sm"><i class="bi bi-envelope"></i> E-posta</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row mt-5">
+        <div class="col-md-4 text-center">
+            <div class="card shadow-sm border-0 rounded-3 p-4">
+                <i class="bi bi-code-slash display-4 text-primary"></i>
+                <h5 class="mt-3 fw-bold">Yazılım Geliştirme</h5>
+                <p class="text-muted">Python, Django ve web teknolojileriyle modern uygulamalar geliştiriyorum.</p>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="card shadow-sm border-0 rounded-3 p-4">
+                <i class="bi bi-brush display-4 text-primary"></i>
+                <h5 class="mt-3 fw-bold">Tasarım</h5>
+                <p class="text-muted">Kullanıcı dostu ve estetik arayüzler tasarlıyorum.</p>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="card shadow-sm border-0 rounded-3 p-4">
+                <i class="bi bi-book display-4 text-primary"></i>
+                <h5 class="mt-3 fw-bold">Sürekli Öğrenme</h5>
+                <p class="text-muted">Yeni teknolojileri öğrenmek ve kendimi geliştirmek benim tutkum.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+<div class="container mt-5 pt-5">
+    <!-- Başlık -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold custom-primary">Hakkımda & İletişim</h1>
+        <p class="lead custom-muted">Deniz Öztürk tarafından oluşturulan bu site hakkında bilgi edinin ve bana ulaşın!</p>
+    </div>
+
+    <!-- Hakkımda Bölümü -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="row g-0">
+                    <!-- Profil Resmi -->
+                    <div class="col-md-4 d-flex align-items-center justify-content-center">
+                        <img src="{% static 'images/profile-placeholder.jpg' %}" alt="Deniz Öztürk" class="img-fluid rounded-start" style="max-height: 300px; object-fit: cover;">
+                    </div>
+                    <!-- Hakkımda Metni -->
+                    <div class="col-md-8">
+                        <div class="card-body p-5">
+                            <h3 class="card-title fw-bold custom-primary">Deniz Öztürk</h3>
+                            <p class="card-text custom-muted">
+                                Merhaba! Ben Deniz Öztürk, bir yazılım geliştiricisi ve teknoloji tutkunu. Bu siteyi, Django ile blog yazıları paylaşmak ve kullanıcıların kendi içeriklerini oluşturabileceği bir platform sunmak için geliştirdim. Amacım, modern web teknolojilerini kullanarak kullanıcı dostu ve estetik bir deneyim sunmak.
+                            </p>
+                            <p class="card-text custom-muted">
+                                Programlama, tasarım ve öğrenme tutkumun bir ürünü olan bu proje, hem kendimi geliştirmek hem de başkalarına ilham vermek için bir adım. Bana ulaşmak için aşağıdaki formu veya sosyal medya linklerini kullanabilirsiniz!
+                            </p>
+                            <!-- Sosyal Medya Linkleri -->
+                            <div class="d-flex gap-3 mt-4">
+                                <a href="#" class="btn custom-btn-primary btn-sm"><i class="bi bi-github"></i> GitHub</a>
+                                <a href="#" class="btn custom-btn-info btn-sm"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                                <a href="mailto:ornek@email.com" class="btn custom-btn-secondary btn-sm"><i class="bi bi-envelope"></i> E-posta</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- İletişim Bölümü -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-6">
+            <div class="card shadow-lg border-0 rounded-4 p-5">
+                <h3 class="card-title fw-bold custom-primary mb-4">Bana Ulaşın</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label custom-muted">Adınız</label>
+                        <input type="text" class="form-control custom-input" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label custom-muted">E-posta</label>
+                        <input type="email" class="form-control custom-input" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label custom-muted">Mesajınız</label>
+                        <textarea class="form-control custom-input" id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn custom-btn-primary">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ek Bilgi Kartları -->
+    <div class="row mt-5">
+        <div class="col-md-4 text-center">
+            <div class="card shadow-sm border-0 rounded-3 p-4">
+                <i class="bi bi-code-slash display-4 custom-primary"></i>
+                <h5 class="mt-3 fw-bold custom-primary">Yazılım Geliştirme</h5>
+                <p class="custom-muted">Python, Django ve web teknolojileriyle modern uygulamalar geliştiriyorum.</p>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="card shadow-sm border-0 rounded-3 p-4">
+                <i class="bi bi-brush display-4 custom-primary"></i>
+                <h5 class="mt-3 fw-bold custom-primary">Tasarım</h5>
+                <p class="custom-muted">Kullanıcı dostu ve estetik arayüzler tasarlıyorum.</p>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="card shadow-sm border-0 rounded-3 p-4">
+                <i class="bi bi-book display-4 custom-primary"></i>
+                <h5 class="mt-3 fw-bold custom-primary">Sürekli Öğrenme</h5>
+                <p class="custom-muted">Yeni teknolojileri öğrenmek ve kendimi geliştirmek benim tutkum.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends "base.html" %}
+
+{% block body %}
+<div class="container mt-5 pt-5">
+  <h1>Hakkımda</h1>
+  <h3>Bu site Deniz Öztürk tarafından oluşturuldu</h3>
+</div>
+{% endblock %}  {% endcomment %}
+
+
+
+
+
+
+
+
+
+
+
+
